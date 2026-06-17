@@ -1,0 +1,37 @@
+{
+  "original_problem_statement_and_user_choices_inputs": "Indonesian portfolio website for 'Hamdana' with blood-red to maroon gradient, wireframe/sketch design style, varied fonts. Pages: Home (with name, profile image, paragraph about agriculture/technology/social sciences), About (info about website), Contact (email+message form storing to MongoDB), CV (embed iframe of https://iamdana0731-sys.github.io/cv/ + open in new tab button). Navbar has logo icon. Contact form stores to DB only (no email integration).",
+  "features_or_bugs_to_test": [
+    "Backend: POST /api/contact creates a contact message (valid email + message), returns 200 with id, email, message, created_at",
+    "Backend: POST /api/contact validates email format (invalid email should return 422)",
+    "Backend: POST /api/contact requires non-empty message (returns 422)",
+    "Backend: GET /api/contact returns list of messages, sorted by created_at desc, _id excluded",
+    "Backend: GET /api/ returns Hello World",
+    "Backend: POST /api/status and GET /api/status still work (regression)",
+    "Frontend: Home page (/) renders name 'Hamdana', profile image, paragraph about pertanian/teknologi/ilmu sosial, View CV + Contact buttons",
+    "Frontend: Navbar renders logo image, links to Home/About/CV/Contact, navigation works (click each link, verify URL + page content)",
+    "Frontend: About page (/about) renders title and bento grid tiles (purpose, stack, design, pages, philosophy, data)",
+    "Frontend: CV page (/cv) renders iframe with src=https://iamdana0731-sys.github.io/cv/ and 'Buka di Tab Baru' button with correct href",
+    "Frontend: Contact page (/contact) - submit form with valid email + message, verify success toast appears and POST /api/contact is called; then GET /api/contact contains the submitted message",
+    "Frontend: Contact form validation - submitting empty form shows error toast (not API call)",
+    "Frontend: Mobile menu toggle works (viewport < 768px shows hamburger, opens mobile nav with all 4 links)"
+  ],
+  "files_of_reference": [
+    "/app/backend/server.py - contact endpoints at lines ~78-100",
+    "/app/frontend/src/App.js - routing setup",
+    "/app/frontend/src/components/Navbar.jsx - navbar with logo + links",
+    "/app/frontend/src/components/Layout.jsx",
+    "/app/frontend/src/pages/Home.jsx - profile image url https://i.pinimg.com/736x/43/a0/c4/43a0c47a1720f0c8b0758ba4cd757792.jpg",
+    "/app/frontend/src/pages/About.jsx",
+    "/app/frontend/src/pages/CV.jsx - iframe src https://iamdana0731-sys.github.io/cv/",
+    "/app/frontend/src/pages/Contact.jsx - axios.post to ${REACT_APP_BACKEND_URL}/api/contact"
+  ],
+  "required_credentials": [],
+  "testing_type": "both",
+  "agent_to_agent_context_note": "Fresh build. Backend contact endpoint already smoke-tested via curl with success. Frontend uses data-testid attributes including: home-page, home-hero-name, home-intro-paragraph, home-view-cv-button, home-contact-button, home-profile-image, about-page, about-title, cv-page, cv-iframe, cv-open-newtab-button, contact-page, contact-form, contact-email-input, contact-message-input, contact-name-input, contact-submit-button, nav-home-link, nav-about-link, nav-cv-link, nav-contact-link, brand-logo-image, brand-logo-link, mobile-menu-toggle, mobile-nav.",
+  "prev_test_files_and_folder": "",
+  "mocked_api": {
+    "Mocked API": "None",
+    "value": {"has_mocked_apis": false, "mocked_apis_list": []}
+  },
+  "other_misc_info": "REACT_APP_BACKEND_URL=https://agri-tech-social.preview.emergentagent.com. Test on this external URL. Toast library is 'sonner' (top-right position)."
+}
